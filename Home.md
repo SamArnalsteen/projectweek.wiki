@@ -61,5 +61,9 @@ double click the output node and fill in the settings as follows:
 
 [[images/elf]]
 
+Now try to add a second sensor to your workspace because you will need it for the next part.
+
 Click the deploy button on top and your node red editor is ready to go!
+
+
 
