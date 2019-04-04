@@ -18,5 +18,13 @@ On the top right corner klik the "+" to start a new flow, an empty workspace wil
 
 Click done -> under the function tab you can drag in a function node -> connect the IBM IoT input node with our function node -> double click the function node and replace the text with following text: "return{payload : msg.payload.d["distanceS1 (cm)"]};".
 Now drag in a switch node under function -> connect this one with your function node -> double click the switch -> give it a name -> open the drop down menu where the symbol == stands -> click the "<" sign -> choose number -> fill in the distance when your parking spot has to change to occupied (in this case we taken 7) -> click the "+ add" to add a new condition -> open the drop down menu and select "otherwise" then done.
-Now we want to add code for every condition: drag in two "template" nodes
+Now we want to add code for every condition: drag in two "template" nodes -> connect the top dot on the switch to one of the template nodes and the lower dot to the other node.
+Double click the top node -> change name to occupied -> change the code to " {"d":{"bezet1": "1"}} " -> hit done -> double click the bottom node -> change name to free -> change the code to " {"d":{"bezet1": "0"}} " -> hit done.
+
+Now we can drag a join node in our workspace -> connect both template nodes to this one -> double click the join -> select mode manual, on the to create line select an array -> click done
+
+We want to send our data back to our arduino device, to do that we have to drag in IBM IoT output node in. Connect it to the join node.
+double click the output node and fill in the settings as follows:
+
+Click the deploy button on top and your node red editor is ready to go!
 
