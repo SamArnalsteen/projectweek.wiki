@@ -1,7 +1,7 @@
 # SETUP# 
 First let's create an account on cloud.ibm.com .
 
-When you go to Catalog -> Starter kits -> Internet of Things Platform Starter, you can fill in your app name and select the lite pricing plan. Now press create.
+When you go to Catalog -> Starter kits -> Internet of Things Platform Starter, you can fill in your app name and select the lite pricing plan. Now press create. [[images/images.png]]
 
 
 When your app is created click the top left hamburger sign and select resource list.
