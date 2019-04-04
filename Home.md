@@ -9,5 +9,14 @@ Under the tab Cloud Foundry Services you will find <yourname>-iotf-service. Clic
 
 Go to the tab Device Types -> Add Device Type -> Select the Device type and enter a name for your application (for example arduino). Hit next and you can fill in some extra information, for model write: "arduino" and for Manufacturer "IBM". Hit done and go back to the tab Browse.
 Now you can add a device by clicking "+ Add Device".
-For Device type select arduino, device ID fill in something like Arduino01. Hit next and here you can add some more extra information about the device.
+For Device type select arduino, device ID fill in something like Arduino01. Hit next and here you can add some more extra information about the device. Click next and now you may fill in an Authentication token. If you prefer to let Watson generate one make sure you save this key after the process because there is no possibility to ask for the key in case you forgot it. In this tutorial we will fill in 'secrettoken'. Click next and done.
+Now you should see something like this:
+
+Now lets go back to cloud.ibm.com -> resource list -> Cloud Foundry Apps -> <yourprojectname>. On top off this page you will find a link "Visit App URL". A new window will open -> click next -> secure your editor with a username and password -> Next -> Finish. If you click on "Go to your Node-RED flow editor" and fill in username and password you are on your Node-RED editor.
+In this editor we will try to communicate between our different devices and services we want to provide (for example a website).
+On the top right corner klik the "+" to start a new flow, an empty workspace will appear. On the left under input drag the node ibmiot on your screeen, double click this and a screen will pop on. Edit the settings as follows: 
+
+Click done -> under the function tab you can drag in a function node -> connect the IBM IoT input node with our function node -> double click the function node and replace the text with following text: "return{payload : msg.payload.d["distanceS1 (cm)"]};".
+Now drag in a switch node under function -> connect this one with your function node -> double click the switch -> give it a name -> open the drop down menu where the symbol == stands -> click the "<" sign -> choose number -> fill in the distance when your parking spot has to change to occupied (in this case we taken 7) -> click the "+ add" to add a new condition -> open the drop down menu and select "otherwise" then done.
+Now we want to add code for every condition: drag in two "template" nodes
 
