@@ -5,26 +5,26 @@ When you go to Catalog -> Starter kits -> Internet of Things Platform Starter, y
 
 
 When your app is created click the top left hamburger sign and select resource list.
-Under the tab Cloud Foundry Services you will find <yourname>-iotf-service. Click on the name and you will find a screen where you can launch your IBM Watson IoT Platform. You will find a screen like this:
+Under the tab Cloud Foundry Services you will find <yourname>-iotf-service. Click on the name and you will find a screen where you can launch your IBM Watson IoT Platform. You will find a screen like this:[[images/2]]
 
 Go to the tab Device Types -> Add Device Type -> Select the Device type and enter a name for your application (for example arduino). Hit next and you can fill in some extra information, for model write: "arduino" and for Manufacturer "IBM". Hit done and go back to the tab Browse.
 Now you can add a device by clicking "+ Add Device".
-For Device type select arduino, device ID fill in something like Arduino01. Hit next and here you can add some more extra information about the device. Click next and now you may fill in an Authentication token. If you prefer to let Watson generate one make sure you save this key after the process because there is no possibility to ask for the key in case you forgot it. In this tutorial we will fill in 'secrettoken'. Click next and done.
-Now you should see something like this:
+For Device type select arduino, device ID fill in something like Arduino01.[[images/3]] Hit next and here you can add some more extra information about the device. Click next and now you may fill in an Authentication token. If you prefer to let Watson generate one make sure you save this key after the process because there is no possibility to ask for the key in case you forgot it. In this tutorial we will fill in 'secrettoken'. Click next and done.
+Now you should see something like this: [[images/4]]
 
-Now lets go back to cloud.ibm.com -> resource list -> Cloud Foundry Apps -> <yourprojectname>. On top off this page you will find a link "Visit App URL". A new window will open -> click next -> secure your editor with a username and password -> Next -> Finish. If you click on "Go to your Node-RED flow editor" and fill in username and password you are on your Node-RED editor.
+Now lets go back to cloud.ibm.com -> resource list -> Cloud Foundry Apps -> <yourprojectname>. On top off this page you will find a link "Visit App URL". A new window will open [[images/5]]-> click next -> secure your editor with a username and password -> Next -> Finish. If you click on "Go to your Node-RED flow editor" and fill in username and password you are on your Node-RED editor. [[images/6]]
 In this editor we will try to communicate between our different devices and services we want to provide (for example a website).
-On the top right corner klik the "+" to start a new flow, an empty workspace will appear. On the left under input drag the node ibmiot on your screeen, double click this and a screen will pop on. Edit the settings as follows: 
+On the top right corner klik the "+" to start a new flow, an empty workspace will appear. On the left under input drag the node ibmiot on your screeen, double click this and a screen will pop on. Edit the settings as follows: [[images/7]]
 
 Click done -> under the function tab you can drag in a function node -> connect the IBM IoT input node with our function node -> double click the function node and replace the text with following text: "return{payload : msg.payload.d["distanceS1 (cm)"]};".
-Now drag in a switch node under function -> connect this one with your function node -> double click the switch -> give it a name -> open the drop down menu where the symbol == stands -> click the "<" sign -> choose number -> fill in the distance when your parking spot has to change to occupied (in this case we taken 7) -> click the "+ add" to add a new condition -> open the drop down menu and select "otherwise" then done.
+Now drag in a switch node under function -> connect this one with your function node -> double click the switch -> give it a name -> open the drop down menu where the symbol == stands -> click the "<" sign -> choose number -> fill in the distance when your parking spot has to change to occupied (in this case we taken 7) -> click the "+ add" to add a new condition -> open the drop down menu and select "otherwise" then done. [[images/8]]
 Now we want to add code for every condition: drag in two "template" nodes -> connect the top dot on the switch to one of the template nodes and the lower dot to the other node.
-Double click the top node -> change name to occupied -> change the code to " {"d":{"bezet1": "1"}} " -> hit done -> double click the bottom node -> change name to free -> change the code to " {"d":{"bezet1": "0"}} " -> hit done.
+Double click the top node -> change name to occupied -> change the code to " {"d":{"bezet1": "1"}} " -> hit done -> double click the bottom node -> change name to free -> change the code to " {"d":{"bezet1": "0"}} " -> hit done. [[images/9]]
 
-Now we can drag a join node in our workspace -> connect both template nodes to this one -> double click the join -> select mode manual, on the to create line select an array -> click done
+Now we can drag a join node in our workspace -> connect both template nodes to this one -> double click the join -> select mode manual, on the to create line select an array -> click done [[images/10]]
 
 We want to send our data back to our arduino device, to do that we have to drag in IBM IoT output node in. Connect it to the join node.
-double click the output node and fill in the settings as follows:
+double click the output node and fill in the settings as follows: [[images/11]]
 
 Click the deploy button on top and your node red editor is ready to go!
 
